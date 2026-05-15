@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Sessionux is a local-first biometric proximity unlock system for Linux desktops, powered by smartphone biometrics, mDNS discovery, Ed25519 signatures and open-source principles."
+    />
+    <meta name="theme-color" content="#05070B" />
+    <meta property="og:title" content="Sessionux — Biometric proximity unlock for Linux" />
+    <meta
+      property="og:description"
+      content="Local-first. Cryptographically signed. Open by design. A secure Linux unlock experience powered by your smartphone."
+    />
+    <meta property="og:type" content="website" />
+    <title>Sessionux — Local-first biometric unlock for Linux</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-elevated="false">
+      <nav class="nav container" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Sessionux home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 5 40 12v11c0 10.4-6.5 17.2-16 20-9.5-2.8-16-9.6-16-20V12L24 5Z" />
+              <path d="M18 24.5 22.2 29 31 19" />
+            </svg>
+          </span>
+          <span>Sessionux</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-links" data-open="false">
+          <a href="#architecture">Architecture</a>
+          <a href="#security">Security</a>
+          <a href="#open-source">Open Source</a>
+          <a href="#roadmap">Roadmap</a>
+          <a class="nav-cta" href="#join">Follow the build</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero section">
+        <div class="hero-grid container">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Linux-native • Local-first • Cryptographically signed</p>
+            <h1>Biometric proximity unlock for Linux — without passwords over the network.</h1>
+            <p class="hero-lead">
+              Sessionux turns your smartphone into a trusted authentication device for your Linux desktop.
+              No cloud dependency. No manual IP setup. No password sharing. Just strong local trust,
+              biometric confirmation and a fast unlock flow designed for engineers.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#join">Get involved</a>
+              <a class="button button-secondary" href="#architecture">Explore the architecture</a>
+            </div>
+
+            <div class="trust-strip" aria-label="Key product attributes">
+              <span>Ed25519 signatures</span>
+              <span>mDNS discovery</span>
+              <span>BIOMETRIC_STRONG</span>
+              <span>Linux GNOME/KDE</span>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal" aria-label="Sessionux unlock flow preview">
+            <div class="device-shell desktop-shell">
+              <div class="window-bar">
+                <span></span><span></span><span></span>
+                <strong>sessionux-agent</strong>
+              </div>
+              <div class="terminal">
+                <p><span class="muted">$</span> browse <strong>_sessionux._tcp</strong></p>
+                <p><span class="ok">resolved</span> framework.local:4000</p>
+                <p><span class="muted">$</span> verify signed unlock payload</p>
+                <p><span class="ok">signature valid</span> Ed25519</p>
+                <p><span class="muted">$</span> spawn loginctl unlock-session</p>
+                <p><span class="ok">session unlocked</span> 418ms</p>
+              </div>
+            </div>
+
+            <div class="phone-card">
+              <div class="phone-notch"></div>
+              <div class="phone-status">
+                <span class="status-dot"></span>
+                Agent detected
+              </div>
+              <h2>Framework Laptop</h2>
+              <p>192.168.1.42 • Ready</p>
+              <button type="button">Unlock with biometrics</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section logos-section">
+        <div class="container">
+          <p class="section-kicker">Built for the people who care about the details</p>
+          <div class="audience-grid">
+            <article>CEOs evaluating technical depth</article>
+            <article>Head Hunters looking for Principal-level execution</article>
+            <article>Staff+ engineers reviewing architecture</article>
+            <article>Open-source enthusiasts seeking auditability</article>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section">
+        <div class="container split">
+          <div class="section-copy reveal">
+            <p class="eyebrow">Architecture</p>
+            <h2>A small local system with serious distributed-systems discipline.</h2>
+            <p>
+              Sessionux is intentionally local. The desktop Agent announces itself on the LAN through
+              Zeroconf, the mobile app discovers it without static IP configuration, and every unlock
+              command is signed before the Linux session is touched.
+            </p>
+          </div>
+
+          <div class="architecture-card reveal">
+            <div class="flow-step">
+              <span>01</span>
+              <div>
+                <h3>Discovery</h3>
+                <p>Desktop publishes <code>_sessionux._tcp</code>; mobile resolves hostname, IP and port.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span>02</span>
+              <div>
+                <h3>Trust establishment</h3>
+                <p>QR Code carries a short-lived setup token. The phone binds its public key to the desktop.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span>03</span>
+              <div>
+                <h3>Unlock command</h3>
+                <p>After strong biometrics, the phone signs a timestamped payload with a one-time nonce.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <span>04</span>
+              <div>
+                <h3>Linux execution</h3>
+                <p>The Agent verifies everything and invokes <code>loginctl unlock-session</code> safely.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="section security-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Security posture</p>
+            <h2>Designed as a security product, not a convenience hack.</h2>
+            <p>
+              LAN is not treated as trusted. The protocol assumes someone can observe traffic and still
+              must not be able to replay, forge or reuse an unlock command.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="icon">◇</div>
+              <h3>No password transport</h3>
+              <p>User passwords are not sent over the network and are not part of the unlock protocol.</p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon">◈</div>
+              <h3>Hardware-backed intent</h3>
+              <p>Mobile signing is gated by strong biometric authentication on supported Android devices.</p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon">⬡</div>
+              <h3>Replay resistance</h3>
+              <p>Timestamps and nonce tracking prevent captured unlock commands from being reused.</p>
+            </article>
+            <article class="feature-card reveal">
+              <div class="icon">⌁</div>
+              <h3>Process isolation</h3>
+              <p>The local HTTP server runs separately from the desktop UI to reduce blast radius.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="open-source" class="section">
+        <div class="container split reverse">
+          <div class="manifesto-card reveal">
+            <p class="mono">open-by-design.md</p>
+            <h2>Security deserves daylight.</h2>
+            <p>
+              Sessionux is built for public review: small protocol surface, explicit threat model,
+              reproducible builds, release checksums and clear contribution paths.
+            </p>
+            <ul>
+              <li>Auditable local protocol</li>
+              <li>Minimal external assumptions</li>
+              <li>Software Livre friendly governance</li>
+              <li>Clear security disclosure process</li>
+            </ul>
+          </div>
+
+          <div class="section-copy reveal">
+            <p class="eyebrow">Open Source</p>
+            <h2>A project that can impress executives and still earn the respect of senior engineers.</h2>
+            <p>
+              The public story is not only “unlock Linux with a phone”. It is about disciplined product
+              engineering: local-first architecture, secure-by-default flows, performance budgets,
+              platform compatibility and design maturity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Execution roadmap</p>
+            <h2>From protocol to public beta.</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <span>M0</span>
+              <h3>Foundation</h3>
+              <p>Repositories, CI, TypeScript strict, tests and project governance.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>M1</span>
+              <h3>Secure protocol</h3>
+              <p>Pairing, Ed25519, canonical payloads, nonce tracking and clock skew handling.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>M2</span>
+              <h3>Agent + Mobile MVP</h3>
+              <p>mDNS discovery, QR binding, biometric unlock and Linux session execution.</p>
+            </article>
+            <article class="timeline-item reveal">
+              <span>M3</span>
+              <h3>Hardening & beta</h3>
+              <p>Threat modeling, compatibility matrix, packaging, docs and open-source launch.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" class="section cta-section">
+        <div class="container cta-card reveal">
+          <p class="eyebrow">For builders, reviewers and believers in local-first software</p>
+          <h2>Help shape a Linux authentication experience worthy of global attention.</h2>
+          <p>
+            Sessionux is a showcase of product architecture, security engineering and open-source craft.
+            Follow the implementation, review the protocol, challenge the assumptions and help turn it
+            into a polished tool for the Linux desktop community.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#" aria-label="Open Sessionux GitHub repository placeholder">
+              GitHub repository
+            </a>
+            <a class="button button-secondary" href="#" aria-label="Open Sessionux technical documents placeholder">
+              Technical docs
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 5 40 12v11c0 10.4-6.5 17.2-16 20-9.5-2.8-16-9.6-16-20V12L24 5Z" />
+              <path d="M18 24.5 22.2 29 31 19" />
+            </svg>
+          </span>
+          <span>Sessionux</span>
+        </a>
+        <p>Local-first biometric proximity unlock for Linux. Open by design.</p>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
